@@ -3,33 +3,49 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>AI Customer Support Chatbot</title>
+  <title>Squirtle Support — AI Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 </head>
 <body>
+  <!-- Decorative twinkling stars -->
+  <span class="star" style="top: 12%; left: 8%;">✦</span>
+  <span class="star" style="top: 22%; right: 12%;">✧</span>
+  <span class="star" style="bottom: 18%; left: 14%;">✦</span>
+  <span class="star" style="bottom: 28%; right: 9%;">✧</span>
+  <span class="star" style="top: 50%; left: 4%;">✦</span>
+
   <div class="container">
     <!-- Header -->
     <header class="header">
       <div class="header-left">
-        <div class="avatar">🤖</div>
+        <div class="avatar">
+          <img
+            src="{{ url_for('static', filename='squirtle.png') }}"
+            alt="🐢"
+            onerror="this.parentElement.innerHTML='🐢';"
+          />
+        </div>
         <div class="header-text">
-          <h1>Support Assistant</h1>
-          <p><span class="status-dot"></span> Online — powered by AI</p>
+          <h1>Squirtle Support</h1>
+          <p><span class="status-dot"></span> Online — your friendly AI assistant</p>
         </div>
       </div>
-      <div class="model-tag">DistilBERT / TF-IDF</div>
+      <div class="model-tag">✨ AI POWERED</div>
     </header>
 
-    <!-- Chat messages area -->
+    <!-- Chat messages -->
     <main id="chat-box" class="chat-box">
       <div class="message bot">
         <div class="bubble">
-          Hi! I'm your AI support assistant. I can help with orders, refunds, payments, account issues, and more. How can I help you today?
+          Hi there! 🐢 I'm Squirtle, your AI support buddy. I can help with orders, refunds, payments, account issues, and more. How can I help you today?
         </div>
       </div>
     </main>
 
-    <!-- Quick suggestion chips -->
+    <!-- Suggestion chips -->
     <div class="suggestions">
       <button class="chip" onclick="sendMessage('I want to cancel my order')">Cancel order</button>
       <button class="chip" onclick="sendMessage('Where is my refund?')">Track refund</button>
@@ -45,7 +61,7 @@
       <button class="chip" onclick="sendMessage('I want to speak to a human agent')">Talk to a person</button>
     </div>
 
-    <!-- Input area -->
+    <!-- Input -->
     <footer class="input-area">
       <input
         type="text"
@@ -70,11 +86,10 @@
       bubble.textContent = text;
       msg.appendChild(bubble);
 
-      // Add intent tag for bot responses (for demo visibility)
       if (sender === "bot" && intent) {
         const tag = document.createElement("div");
         tag.className = "intent-tag";
-        tag.textContent = `Intent: ${intent}  •  Confidence: ${(confidence * 100).toFixed(1)}%`;
+        tag.textContent = `${intent} • ${(confidence * 100).toFixed(1)}%`;
         msg.appendChild(tag);
       }
 
@@ -115,11 +130,10 @@
         addMessage(data.response, "bot", data.intent, data.confidence);
       } catch (err) {
         removeTypingIndicator();
-        addMessage("Something went wrong. Please try again.", "bot");
+        addMessage("Oops! Something went wrong. Please try again.", "bot");
       }
     }
 
-    // Send on Enter
     userInput.addEventListener("keypress", (e) => {
       if (e.key === "Enter") sendMessage();
     });
